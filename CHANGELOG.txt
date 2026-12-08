@@ -1,0 +1,58 @@
+CHANGELOG
+=========
+
+[0.2.2] - 2026-12-08
+--------------------
+Changed:
+- Increaced multiplier cost of `+1 Coin` upgrade from 5 to 10
+- Increaced multiplier cost of `Autoclicker` upgrade from 25 to 50
+- Decresed additives to multipliers in minigames by half 
+
+[0.2.1] - 2026-12-08
+--------------------
+Changed:
+- Purchasing a minigame upgrade now immediately spawns that minigame's bottom-right banner and resets the ~60s roll timer.
+- Autoclicker activations now spawn floating coin particles on the watermelon just like manual clicks.
+
+[0.2.0] - 2026-12-08
+--------------------
+Added:
+- Minigame spawning system: every ~60s a clickable banner appears in the bottom-right corner; clicking it opens the minigame inside a centered 80%-height modal over a darkened backdrop.
+- Minigame 1 — Catch the Watermelon (`1,000` coins, one-time unlock):
+  - Phone-proportioned sky & grass (`src/assets/grass.png`) playfield with mouse/keyboard-controlled basket (`src/assets/basket.png`).
+  - Accelerating falling watermelons (+0.1x per catch starting at 1.0x); ends immediately if a watermelon hits the ground.
+  - Grants a temporary coin multiplier bonus (base 15s duration).
+- Bonus Duration upgrade (unlocked after Catch the Watermelon): adds +1s to temporary bonus duration, linear pricing starting at 500 coins, max 15 levels.
+- Minigame 2 — Watermelon Rhythm (`10,000` coins, one-time unlock):
+  - Phone-proportioned 2-lane rhythm playfield (no music) with vertical borders, center divider, lane guide lines, and bottom LMB / RMB target circles.
+  - Perfect hit (+0.1x), Close hit (+0.05x), miss-press cooldown lockout, and accelerating speed.
+- Temporary bonus stacking & pause rules:
+  - Concurrent minigame bonuses multiply together.
+  - Temporary bonus timers pause during minigames while autoclickers continue earning coins.
+- Collapsible bottom-center Minigames selector menu (unlocked after owning both minigames):
+  - Scrollable list showing ~2.3 rows with enable/disable checkboxes and per-game uniqueness bonus (`+0.2x` per skipped roll, resetting to `1.0x` after playing, continuing to accumulate even when unchecked).
+- Uniqueness Boost upgrade (unlocked after owning both minigames): +0.1x uniqueness gain per skip, exponential 2x pricing starting at 8,000 coins, max 8 levels.
+- Locked upgrades are hidden until unlocked; maxed upgrades render in a faded style.
+- Converted `basket.jpg` to transparent `src/assets/basket.png` for clean rendering over sky and grass.
+
+Changed:
+- Moved `Reset Progress` button to the top-right corner so the bottom-right corner is reserved for minigame spawn banners.
+- Updated concrete backdrop to `background-size: cover` to eliminate tile seams, tightened circular watermelon crop (`scale(1.08)`), and improved upgrade description readability over wood.
+
+[0.1.0] - 2026-12-08
+--------------------
+Added:
+- Initial Svelte + TypeScript implementation of Watermelon Clicker.
+- Darkened concrete texture backdrop (`src/assets/concrete.jpg`).
+- Centered clickable watermelon (`1/6` of screen width) with click squash animation and floating coin popups.
+- Extensible skin system (`src/lib/skins.ts`, `game.setSkin`, `game.setSkinImage`) allowing programmatic watermelon image switching for future skins.
+- Left-side upgrade menu (`1/3` of screen width) supporting modular upgrade cards (`src/lib/upgrades.ts`).
+- Wood-textured upgrade cards (`src/assets/wood.jpg`) with:
+  - Top-left 21px white title with a 3px darker square-cornered backdrop.
+  - Top-right optional 12px gray description.
+  - Bottom-left 16px coin price with 16px coin icon (`src/assets/coin.png`) and 12px gray next-upgrade price aligned above the price text (hidden on the final upgrade).
+  - Bottom-right 16px `{current}/{max}` counter on a faded background.
+- Two initial upgrades with quadratic pricing (`a * (count + 1)^2`):
+  - `+1 Coin`: +1 coin per click, max 15, coefficient 5.
+  - `Autoclicker +1/s`: +1 automatic click per second, max 10, coefficient 25.
+- Coin balance & rate HUD, localStorage save persistence, and Reset Progress button.
