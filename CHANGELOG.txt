@@ -1,6 +1,33 @@
 CHANGELOG
 =========
 
+
+[0.3.2] - 2026-12-08
+--------------------
+Changed:
+- made price increase for duration quadratic but decreaced multiplier (500->200)
+
+[0.3.1] - 2026-12-08
+--------------------
+Changed:
+- Decresed time between minigames(30-90s => 20-60s)
+- Fixed visiual bugs of incorrect additives to multipliers in minigames
+
+
+
+[0.3.0] - 2026-12-08
+--------------------
+Added:
+- Achievements & Skins system (`src/lib/achievements.ts`, `src/lib/skins.ts`, `src/lib/components/SkinGraphic.svelte`):
+  - Top-right medal button (`src/assets/medal.png`) opens a downward dropdown menu listing all achievements and their reward skins.
+  - Locked achievements appear gray and disabled; clicking an unlocked achievement equips its skin; the currently equipped skin has a light-green border.
+  - Top-of-screen achievement unlock banner (`src/lib/components/AchievementToast.svelte`) slides in for 3 seconds whenever a new achievement is earned.
+- 4 Achievement Skins:
+  - `Classic Watermelon`: default starter skin.
+  - `Yellow Watermelon` (`src/assets/watermelon-yellow.png`): unlocked at 50,000 coins.
+  - `Watermelon in Grass`: unlocked by surviving 30 seconds in Catch the Watermelon; renders `src/assets/grass.png` underneath and partially overlapping the bottom of the watermelon at matching width.
+  - `Musical Watermelon` (`src/assets/watermelon-music.png`): unlocked by surviving 30 seconds in Watermelon Rhythm.
+
 [0.2.2] - 2026-12-08
 --------------------
 Changed:
